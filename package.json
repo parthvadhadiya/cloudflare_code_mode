@@ -1,0 +1,23 @@
+{
+  "name": "deepwiki-codemode",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=22" },
+  "scripts": {
+    "dev": "wrangler dev",
+    "deploy": "wrangler deploy",
+    "types": "wrangler types"
+  },
+  "dependencies": {
+    "@ai-sdk/anthropic": "^4.0.0",
+    "@cloudflare/codemode": "^0.5.5",
+    "agents": "^0.30.0",
+    "ai": "^7.0.0",
+    "zod": "^4.1.8"
+  },
+  "devDependencies": {
+    "@cloudflare/workers-types": "latest",
+    "typescript": "^5.6.0",
+    "wrangler": "latest"
+  }
+}

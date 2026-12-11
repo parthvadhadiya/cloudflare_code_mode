@@ -1,0 +1,21 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "deepwiki-codemode",
+  "main": "src/server.ts",
+  "compatibility_date": "2026-06-01",
+  "compatibility_flags": ["nodejs_compat"],
+
+  // The agent is a Durable Object (one instance per name in the URL)
+  "durable_objects": {
+    "bindings": [{ "name": "DeepWikiAgent", "class_name": "DeepWikiAgent" }]
+  },
+  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["DeepWikiAgent"] }],
+
+  // Lets the agent create sandbox isolates for model-written code
+  "worker_loaders": [{ "binding": "LOADER" }],
+
+  "vars": {
+    "MODEL": "claude-sonnet-5-5"
+  }
+  // Secret (not here): wrangler secret put ANTHROPIC_API_KEY
+}
